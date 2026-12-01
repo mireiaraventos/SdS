@@ -2,7 +2,7 @@
 #SBATCH --job-name=poincare
 #SBATCH --partition=academic
 #SBATCH --qos=academic
-#SBATCH --array=214
+#SBATCH --array=139-152
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
 #SBATCH --time=02:00:00
