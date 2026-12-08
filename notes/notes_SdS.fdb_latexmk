@@ -1,5 +1,5 @@
 # Fdb version 4
-["bibtex notes_SdS"] 0 "notes_SdS.aux" "notes_SdS.bbl" "notes_SdS" 1796720982.13512 0
+["bibtex notes_SdS"] 0 "notes_SdS.aux" "notes_SdS.bbl" "notes_SdS" 1796721380.73619 0
   "C:/Program Files/MiKTeX/bibtex/bst/bibtex/unsrt.bst" 1291864736 18030 1376b4b231b50c66211e47e42eda2875 ""
   "bib_report_TPIV2.bib" 0 -1 0 ""
   "notes_SdS.aux" 0 -1 0 "pdflatex"
@@ -7,7 +7,7 @@
   "notes_SdS.bbl"
   "notes_SdS.blg"
   (rewritten before read)
-["pdflatex"] 1796720977.42324 "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/notes/notes_SdS.tex" "notes_SdS.pdf" "notes_SdS" 1796720982.14732 0
+["pdflatex"] 1796721374.83437 "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/notes/notes_SdS.tex" "notes_SdS.pdf" "notes_SdS" 1796721380.74533 0
   "C:/Program Files/MiKTeX/fonts/tfm/jknappen/ec/tcrm1095.tfm" 993062508 1460 8005ce585ff351dff78998923504da5e ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1233951848 1004 54797486969f23fa377b128694d548df ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1233951848 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -90,13 +90,13 @@
   "C:/Users/mirei/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1095.pk" 1782141261 12668 5fb7c683cef737f39c184f874ba3422b ""
   "C:/Users/mirei/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1746952941 24215231 5faf97b50206d16757f0826596cc19ae ""
   "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/notes/notes_SdS.tex" 1796304601 964 287158927c30baac211d1a70a2c280c4 ""
-  "notes_SdS.aux" 1796720979 1285 93d31acf1de5a45e5fdc607d9d885932 "pdflatex"
+  "notes_SdS.aux" 1796721377 1285 93d31acf1de5a45e5fdc607d9d885932 "pdflatex"
   "notes_SdS.bbl" 0 -1 0 "bibtex notes_SdS"
   "notes_SdS.tex" 1796304601 964 287158927c30baac211d1a70a2c280c4 ""
   "pyoculus_mod.tex" 1796304601 4255 1ba9628bc3bbdd297beb760058d7b3bc ""
   "pyoculus_workflow.tex" 1791105934 693 a47e927ee2c0e3e1e062197b75060eb2 ""
   "results.tex" 1796306824 966 8efb0425f2d0470e1cfad2c5ccc3ecb5 ""
-  "various_notes.tex" 1796720972 2715 594a521acf9184ebdfa406e1feb48787 ""
+  "various_notes.tex" 1796721373 3003 e182b199773361269688249600c772e1 ""
   (generated)
   "notes_SdS.aux"
   "notes_SdS.log"
