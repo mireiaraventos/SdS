@@ -24,13 +24,13 @@ mkdir -p logs num_results
 # DELTAS=(0.05 0.01 0.25)
 # IOTAS=(3.0)
 
-M1=1
-DELTAS=(0.2 0.1 0.05 0.01 0.35 0.4 0.45)
-IOTAS=(2.0)
+# M1=1
+# DELTAS=(0.2 0.1 0.05 0.01 0.35 0.4 0.45)
+# IOTAS=(2.0)
 
-# M1=2
-# DELTAS=(0.2 0.3 0.4 0.5 0.6 0.7)
-# IOTAS=(3.0)
+M1=2
+DELTAS=(0.05 0.1 0.2 0.3 0.4)
+IOTAS=(4.0)
 
 # k_para = 10^k_exp
 KEXPS=(8.0 10.0 12.0)

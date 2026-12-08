@@ -31,7 +31,7 @@ field = SlabBfieldTwoPert(**field_params)
 xs1 = field.x0 + field.n1 / (field.iota_prime * field.m1)
 xs2 = field.x0 + field.n2 / (field.iota_prime * field.m2)
 
-map = ToroidalBfieldSection(field, domain=[(0,2), (0, 2*np.pi)], type="dopri5", rtol=1e-10, nsteps=200000)
+map = ToroidalBfieldSection(field, domain=[(0,2), (0, 2*np.pi)], type="dopri5", rtol=1e-12, nsteps=400000)
 
 # X-points island 1:
 fp1 = FixedPoint(map)
@@ -120,10 +120,12 @@ stable1, unstable1 = manifold1.compute_adaptive2(tol=4e-3, max_periods=20, max_p
 manifold2.find_clinics_exhaustive(first_guess_eps_s=1e-6, first_guess_eps_u=1e-6, ERR=4e-3)
 stable2, unstable2 = manifold2.compute_adaptive2(tol=4e-3, max_periods=20, max_points=1000, n_u_extra=1, n_s_extra=1)
 
-manifold3.find_clinics_exhaustive(first_guess_eps_s=1e-6, first_guess_eps_u=1e-6, ERR=4e-3)
+manifold3.find_clinics_exhaustive(first_guess_eps_s=2e-8, first_guess_eps_u=2e-8, ERR=4e-3)
 stable3, unstable3 = manifold3.compute_adaptive2(tol=4e-3, max_periods=20, max_points=1000, n_u_extra=1, n_s_extra=1)
 
-manifold4.find_clinics_exhaustive(first_guess_eps_s=1e-6, first_guess_eps_u=1e-6, ERR=4e-3)
+manifold4.find_clinics_exhaustive(first_guess_eps_s=2e-8, first_guess_eps_u=2e-8, ERR=4e-3)
+print(f"ClinicSet empty: {manifold4.clinics.is_empty}", flush=True)
+print(f"nint_pair: {manifold4.clinics.nint_pair}", flush=True)
 stable4, unstable4 = manifold4.compute_adaptive2(tol=4e-3, max_periods=20, max_points=1000, n_u_extra=1, n_s_extra=1)
 
 manifold5.find_clinics_exhaustive(first_guess_eps_s=1e-6, first_guess_eps_u=1e-6, ERR=4e-3)

@@ -1,8 +1,8 @@
 #!/bin/bash
-#SBATCH --job-name=manifold_tests
+#SBATCH --job-name=man_tests
 #SBATCH --partition=academic
 #SBATCH --qos=academic
-#SBATCH --array=212
+#SBATCH --array=210
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
 #SBATCH --time=08:00:00

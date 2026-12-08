@@ -27,7 +27,7 @@ field = SlabBfieldTwoPert(**field_params)
 xs1 = field.x0 + field.n1 / (field.iota_prime * field.m1)
 xs2 = field.x0 + field.n2 / (field.iota_prime * field.m2)
 
-map = ToroidalBfieldSection(field, domain=[(0,2), (0, 2*np.pi)], type="dopri5", rtol=1e-10, nsteps=200000)
+map = ToroidalBfieldSection(field, domain=[(0,2), (0, 2*np.pi)], type="dopri5", rtol=1e-12, atol=1e-14, nsteps=200000)
 
 
 # Fixed points:
@@ -118,88 +118,72 @@ results_dir = (
 )
 results_dir.mkdir(parents=True, exist_ok=True)
 
-manifolds = [
-    manifold1,
-    manifold2,
-    manifold3,
-    manifold4,
-    manifold5,
-    manifold6
+output_file = results_dir / "manifold_2_eps_test.txt"
+
+eps_pairs = [
+    (1e-4, 1e-4),
+    (1e-5, 1e-5),
+    (1e-3, 1e-3),
+    (5e-4, 5e-4),
+    (1e-4, 1e-3),
+    (1e-3, 1e-4),
 ]
 
-original_integrate = map._integrate
+with open(output_file, "w", encoding="utf-8", buffering=1) as f:
+    with redirect_stdout(f), redirect_stderr(f):
 
-def debug_integrate(t, y0):
-    try:
-        return original_integrate(t, y0)
+        print("=" * 60)
+        print(f"Configuration: {config_id}")
+        print("Manifold: 2")
+        print(f"Field parameters: {field_params}")
+        print("nsteps: 200000")
+        print("ERR: 4e-3")
+        print("=" * 60)
 
-    except Exception:
-        integrator = map._integrator.integrator
+        for eps_s, eps_u in eps_pairs:
 
-        print("\n--- INTEGRATION FAILURE ---", flush=True)
-        print(f"Requested map iterations: {t}")
-        print(f"Initial coordinates: {y0}")
-        print(f"Initial phi: {map.phi0}")
-        print(f"Requested final phi: {map.phi0 + t * map.dzeta}")
-        print(f"Reached phi: {integrator.t}")
-        print(f"Final state: {integrator.y}")
-        print(f"Return code: {integrator.get_return_code()}")
-        print(f"Effective nsteps: {integrator._integrator.nsteps}")
-        print("---------------------------", flush=True)
-
-        raise
-
-map._integrate = debug_integrate
-
-# Epsilon values for the linear-regime study
-eps_values = np.logspace(-14, -3, 12)
-
-# Manifolds for which to run the clinic search
-clinic_tests = [1]
-
-for i, manifold in enumerate(manifolds, start=1):
-
-    output_file = results_dir / f"manifold_{i}.txt"
-
-    # Fundamental return period
-    t = 2 if i <= 4 else 1
-
-    # Only run expensive clinic searches where necessary
-    run_clinics = i in clinic_tests
-
-    with open(output_file, "w", encoding="utf-8", buffering=1) as f:
-        with redirect_stdout(f), redirect_stderr(f):
-
-            print("=" * 60)
-            print(f"Configuration: {config_id}")
-            print(f"Manifold: {i}")
-            print(f"Return period: {t}")
-            print(f"Run clinic search: {run_clinics}")
-            print(f"Field parameters: {field_params}")
+            print("\n" + "=" * 60)
+            print(f"Testing epsilons = {eps_s:.1e}, {eps_u:.1e}")
             print("=" * 60, flush=True)
 
             try:
-                test_manifold_configuration(
-                    map_obj=map,
-                    manifold=manifold,
-                    t=t,
-                    eps_values=eps_values,
-                    run_clinics=run_clinics,
-                    clinic_kwargs={
-                        "first_guess_eps_s": 1e-4,
-                        "first_guess_eps_u": 1e-4,
-                        "ERR": 4e-3
-                    }
+                manifold2 = Manifold(
+                    map,
+                    fp2,
+                    fp1,
+                    dir1=ofp1.coords[0] - fp2.coords[0],
+                    dir2=ofp1.coords[0] - fp1.coords[0],
+                    first_stable=False
                 )
 
-                if run_clinics:
+                manifold2.vector_s = np.real_if_close(
+                    manifold2.vector_s
+                )
+                manifold2.vector_u = np.real_if_close(
+                    manifold2.vector_u
+                )
+
+                manifold2.find_clinics_exhaustive(
+                    first_guess_eps_s=eps_s,
+                    first_guess_eps_u=eps_u,
+                    ERR=4e-3
+                )
+
+                print(
+                    f"ClinicSet empty: {manifold2.clinics.is_empty}",
+                    flush=True
+                )
+
+                if not manifold2.clinics.is_empty:
                     print(
-                        f"\nClinicSet empty: "
-                        f"{manifold.clinics.is_empty}",
+                        f"nint_pair: {manifold2.clinics.nint_pair}",
                         flush=True
                     )
+
+                    print("Successful epsilon combination!", flush=True)
+                    break
 
             except Exception:
                 traceback.print_exc()
 
-    print(f"Finished manifold {i}: {output_file}", flush=True)
+print(f"Finished manifold 2 tests: {output_file}", flush=True)
