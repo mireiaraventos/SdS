@@ -32,31 +32,46 @@ xs1 = field.x0 + field.n1 / (field.iota_prime * field.m1)
 xs2 = field.x0 + field.n2 / (field.iota_prime * field.m2)
 
 map = ToroidalBfieldSection(field, domain=[(0,2), (0, 2*np.pi)], type="dopri5", rtol=1e-10, nsteps=200000)
+map_pr = ToroidalBfieldSection(field, domain=[(0,2), (0, 2*np.pi)], type="dopri5", rtol=1e-12, atol=1e-14, nsteps=400000)
+
 
 # X-points island 1:
 fp1 = FixedPoint(map)
 fp1.find(t = 2, guess = np.array([xs1, 0.]), method="scipy.root")  
+fp1_pr = FixedPoint(map_pr)
+fp1_pr.find(t = 2, guess = np.array([xs1, 0.]), method="scipy.root")  
 
 fp2 = FixedPoint(map)
 fp2.find(t = 2, guess = np.array(fp1.coords[1]), method="scipy.root")
-# fp2.find(t = 2, guess = np.array([1.21, np.pi]), method="scipy.root")
+fp2_pr = FixedPoint(map_pr)
+fp2_pr.find(t = 2, guess = np.array(fp1_pr.coords[1]), method="scipy.root")
 
 fp3 = FixedPoint(map)
 fp3.find(t = 2, guess = np.array([1.2921, 6.28318]), method="scipy.root")
+fp3_pr = FixedPoint(map_pr)
+fp3_pr.find(t = 2, guess = np.array([1.2921, 6.28318]), method="scipy.root")
 
 # X-points island 2:
 fp4 = FixedPoint(map)
 fp4.find(t = 1, guess = np.array([xs2, 0.]), method="scipy.root")
+fp4_pr = FixedPoint(map_pr)
+fp4_pr.find(t = 1, guess = np.array([xs2, 0.]), method="scipy.root")
 
 fp5 = FixedPoint(map)
 fp5.find(t = 1, guess = np.array([0.684, 6.23]), method="scipy.root")  
+fp5_pr = FixedPoint(map_pr)
+fp5_pr.find(t = 1, guess = np.array([0.684, 6.23]), method="scipy.root")  
 
 # O-points island 1:
 ofp1 = FixedPoint(map)
 ofp1.find_with_iota(n = field.n1, m = field.m1, guess = np.array([xs1, np.pi/2]), method="scipy.root") 
+ofp1_pr = FixedPoint(map_pr)
+ofp1_pr.find_with_iota(n = field.n1, m = field.m1, guess = np.array([xs1, np.pi/2]), method="scipy.root") 
 
 ofp2 = FixedPoint(map)
 ofp2.find_with_iota(n = field.n1, m = field.m1, guess = np.array(ofp1.coords[1]), method="scipy.root")
+ofp2_pr = FixedPoint(map_pr)
+ofp2_pr.find_with_iota(n = field.n1, m = field.m1, guess = np.array(ofp1_pr.coords[1]), method="scipy.root")
 
 # O-points island 2:
 ofp3 = FixedPoint(map)
@@ -72,23 +87,23 @@ manifold1 = Manifold(
 )
 
 manifold2 = Manifold(
-    map, fp2, fp1,
-    dir1=ofp1.coords[0] - fp2.coords[0],
-    dir2=ofp1.coords[0] - fp1.coords[0],
+    map_pr, fp2_pr, fp1_pr,
+    dir1=ofp1_pr.coords[0] - fp2_pr.coords[0],
+    dir2=ofp1_pr.coords[0] - fp1_pr.coords[0],
     first_stable=False
 )
 
 # Island 1 top:
 manifold3 = Manifold(
-    map, fp2, fp3,
-    dir1=ofp2.coords[0] - fp2.coords[0],
-    dir2=ofp2.coords[0] - fp3.coords[0]
+    map_pr, fp2_pr, fp3_pr,
+    dir1=ofp2_pr.coords[0] - fp2_pr.coords[0],
+    dir2=ofp2_pr.coords[0] - fp3_pr.coords[0]
 )
 
 manifold4 = Manifold(
-    map, fp2, fp3,
-    dir1=ofp2.coords[0] - fp2.coords[0],
-    dir2=ofp2.coords[0] - fp3.coords[0],
+    map_pr, fp2_pr, fp3_pr,
+    dir1=ofp2_pr.coords[0] - fp2_pr.coords[0],
+    dir2=ofp2_pr.coords[0] - fp3_pr.coords[0],
     first_stable=False
 )
 
@@ -117,13 +132,13 @@ for i, manifold in enumerate([manifold1, manifold2, manifold3, manifold4, manifo
 manifold1.find_clinics_exhaustive(first_guess_eps_s=1e-4, first_guess_eps_u=1e-4, ERR=4e-3)
 stable1, unstable1 = manifold1.compute_adaptive2(tol=4e-3, max_periods=20, max_points=1000, n_u_extra=1, n_s_extra=1)
 
-manifold2.find_clinics_exhaustive(first_guess_eps_s=1e-4, first_guess_eps_u=1e-4, ERR=4e-3)
+manifold2.find_clinics_exhaustive(first_guess_eps_s=1e-3, first_guess_eps_u=1e-3, ERR=4e-3)
 stable2, unstable2 = manifold2.compute_adaptive2(tol=4e-3, max_periods=20, max_points=1000, n_u_extra=1, n_s_extra=1)
 
-manifold3.find_clinics_exhaustive(first_guess_eps_s=1e-4, first_guess_eps_u=1e-4, ERR=4e-3)
+manifold3.find_clinics_exhaustive(first_guess_eps_s=1e-3, first_guess_eps_u=1e-3, ERR=4e-3)
 stable3, unstable3 = manifold3.compute_adaptive2(tol=4e-3, max_periods=20, max_points=1000, n_u_extra=1, n_s_extra=1)
 
-manifold4.find_clinics_exhaustive(first_guess_eps_s=1e-4, first_guess_eps_u=1e-4, ERR=4e-3)
+manifold4.find_clinics_exhaustive(first_guess_eps_s=1e-3, first_guess_eps_u=1e-3, ERR=4e-3)
 stable4, unstable4 = manifold4.compute_adaptive2(tol=4e-3, max_periods=20, max_points=1000, n_u_extra=1, n_s_extra=1)
 
 manifold5.find_clinics_exhaustive(first_guess_eps_s=1e-4, first_guess_eps_u=1e-4, ERR=4e-3)

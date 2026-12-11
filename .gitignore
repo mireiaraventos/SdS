@@ -6,6 +6,7 @@ local/num_results_loc/
 cluster/num_results/
 cluster/manifold_results
 cluster/poincare_plots
+cluster/chaos_samples
 
 # Python virtual environment
 local/.venv/
