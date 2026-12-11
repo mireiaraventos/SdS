@@ -53,6 +53,10 @@ POINCARE PLOTS:
 scp 'raventos@jed.hpc.epfl.ch:/home/raventos/SdS/cluster/poincare_plots/*.npz' 'C:\Users\mirei\OneDrive - epfl.ch\MA3\SdS\local\num_results_loc\poincare_plots'
 mv poincare_plots/*.npz poincare_plots/loaded/
 
+CHAOS SAMPLES
+scp 'raventos@jed.hpc.epfl.ch:/home/raventos/SdS/cluster/chaos_samples/*.npz' 'C:\Users\mirei\OneDrive - epfl.ch\MA3\SdS\local\num_results_loc\chaos_samples'
+mv chaos_samples/*.npz chaos_samples/loaded/
+
 COMPUTED MANIFOLDS:
 scp 'raventos@jed.hpc.epfl.ch:/home/raventos/SdS/cluster/manifold_results/*.npz' 'C:\Users\mirei\OneDrive - epfl.ch\MA3\SdS\local\num_results_loc\computed_manifolds'
 mv manifold_results/*.npz manifold_results/loaded/
