@@ -36,7 +36,7 @@ CONFIG_ID=${CONFIG_IDS[$SLURM_ARRAY_TASK_ID]}
 
 # 4. Sampling parameters
 N_LINES=50
-N_CROSSINGS=10000
+N_CROSSINGS=50000
 
 # 5. Print job information
 echo "=============================="

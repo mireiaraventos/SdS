@@ -57,6 +57,10 @@ CHAOS SAMPLES
 scp 'raventos@jed.hpc.epfl.ch:/home/raventos/SdS/cluster/chaos_samples/*.npz' 'C:\Users\mirei\OneDrive - epfl.ch\MA3\SdS\local\num_results_loc\chaos_samples'
 mv chaos_samples/*.npz chaos_samples/loaded/
 
+FRACTAL DIMENSIONS
+scp 'raventos@jed.hpc.epfl.ch:/home/raventos/SdS/cluster/fractal_dim/*.npz' 'C:\Users\mirei\OneDrive - epfl.ch\MA3\SdS\local\num_results_loc\fractal_dim'
+mv fractal_dim/*.npz fractal_dim/loaded/
+
 COMPUTED MANIFOLDS:
 scp 'raventos@jed.hpc.epfl.ch:/home/raventos/SdS/cluster/manifold_results/*.npz' 'C:\Users\mirei\OneDrive - epfl.ch\MA3\SdS\local\num_results_loc\computed_manifolds'
 mv manifold_results/*.npz manifold_results/loaded/
