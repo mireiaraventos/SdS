@@ -17,6 +17,324 @@ Then, the values of the slope are plotted agains the Chirikov overlap parameter,
 \end{itemize}
 
 \subsection{Fractal dimension}
-Since most islands aren't in the linear regime, for which Chirikov derived his criterion, we can't really use these results. So, we'll consider another parameter to quantify the chaos: the fractal dimension of the poincaré plots.
 
-The fractal dimension is computed using the box-counting method.
+Since most of the magnetic islands considered in this work are 
+outside the regime of validity of the approximations used to 
+derive their theoretical widths, the conventional Chirikov 
+criterion may not accurately predict the onset of stochasticity. 
+Moreover, the Chirikov criterion provides an approximate 
+prediction of the onset of widespread chaos, rather than a 
+quantitative measure of the fraction of the domain that is 
+chaotic. 
+
+Therefore, we introduce another parameter to characterize the 
+magnetic field topology: the box-counting dimension of the 
+Poincaré sections of individual magnetic field lines.
+
+\subsubsection{Sampling of the inter-island region}
+
+The first step is to sample the magnetic field in the region 
+between the two magnetic islands. To do so, we start by 
+identifying the radial limits of the sampling region at $y=\pi$, 
+by computing the $x$ coordinate of the inner manifolds of each 
+island at their first crossing with $y=\pi$. 
+
+The first crossing is selected because the manifolds can fold 
+and intersect $y=\pi$ multiple times. When necessary, the 
+coordinates of the intersections are obtained by interpolating 
+the manifolds around $y=\pi$.
+
+Then, we initialize $n_\text{lines}$ magnetic field lines 
+equally spaced between $x_\text{left}$ and $x_\text{right}$ 
+at $y=\pi$, and trace them to obtain their Poincaré sections, 
+each containing $n_\text{crossings}$ points. 
+
+This procedure is performed for all the magnetic configurations 
+considered in this work. The aim is to sample both regular and 
+chaotic trajectories within the inter-island region.
+
+
+\subsubsection{Computation of the fractal dimension}
+
+Once the inter-island region has been sampled, we take the 
+Poincaré section of each individual magnetic field line and 
+apply the box-counting method, varying the size of the boxes 
+$\epsilon$.
+
+To account for the different spatial extents of the domain in 
+the $x$ and $y$ directions ($x\in[0,2]$, $y\in[0,2\pi)$), 
+we apply a global normalization to the coordinates of the 
+Poincaré section:
+\begin{equation}
+    \hat{x}=\frac{x}{2}, \qquad
+    \hat{y}=\frac{y\bmod 2\pi}{2\pi}.
+\end{equation}
+
+Thus, the normalized coordinates satisfy 
+$\hat{x}\in[0,1]$ and $\hat{y}\in[0,1)$. 
+
+The same normalization is applied to all field lines and all 
+magnetic configurations, rather than normalizing each Poincaré 
+section independently. This ensures that the box sizes correspond 
+to the same spatial scales for all the trajectories considered.
+
+We then divide the normalized domain into square boxes of side 
+length
+\begin{equation}
+    \epsilon_k=2^{-k}, \qquad k=0,1,\ldots,k_\text{max},
+\end{equation}
+and count the number of boxes containing at least one point 
+(magnetic field line crossing), denoted by $N_k$.
+
+The origin of the box grid is kept fixed for all box sizes 
+and magnetic field lines.
+
+The curve $\ln N$ as a function of $\ln(1/\epsilon)$ 
+typically exhibits three different regimes:
+
+\begin{itemize}
+    \item \textbf{Coarse-resolution regime:} the boxes are 
+    too large to resolve the spatial structure of the 
+    Poincaré section. Consequently, only a few boxes are 
+    occupied, and the scaling behaviour is affected by the 
+    finite spatial extent of the sampled set.
+
+    \item \textbf{Scaling regime:} $\ln N$ grows approximately 
+    linearly with $\ln(1/\epsilon)$, indicating a power-law 
+    dependence of the number of occupied boxes on the box size:
+    \begin{equation}
+        N(\epsilon)\propto\epsilon^{-D}.
+    \end{equation}
+
+    \item \textbf{Finite-sampling regime:} when the boxes 
+    become sufficiently small, most occupied boxes contain 
+    only one point. Eventually, $N$ becomes constant and 
+    equal to the number of distinct Poincaré crossings. 
+    A plateau therefore appears due to the finite number 
+    of sampled points.
+\end{itemize}
+
+In the scaling regime, we can estimate the box-counting 
+dimension of the underlying set sampled by the magnetic field 
+line from the slope of the curve, since the theoretical 
+box-counting dimension is defined as
+\begin{equation}
+    D=\lim_{\epsilon\to0}
+    \frac{\ln N(\epsilon)}{\ln(1/\epsilon)}.
+\end{equation}
+
+Strictly speaking, the box-counting dimension of a finite set 
+of points is zero. Therefore, the dimension computed here is 
+an effective box-counting dimension, estimated from the 
+scaling behaviour at intermediate spatial scales.
+
+For regular quasiperiodic magnetic field lines, we expect 
+$D=1$, since their Poincaré sections lie on smooth invariant 
+curves. Periodic field lines, on the other hand, produce a 
+finite set of points and have $D_B=0$.
+
+For chaotic magnetic field lines that densely sample a region 
+of positive area in the Poincaré section, we expect $D=2$ 
+in the limit of sufficiently long tracing times. However, 
+due to finite sampling, non-uniform exploration of the chaotic 
+region and the presence of partial transport barriers, 
+intermediate values $1<D<2$ can be obtained numerically.
+
+Thus, the effective box-counting dimension is used as an 
+indicator of the area-filling behaviour of magnetic field 
+lines and, consequently, as a numerical indicator of chaos.
+
+
+\subsubsection{Identification of the scaling regime}
+
+The main challenge of this computation is identifying the 
+scaling regime from which the effective box-counting dimension 
+can be extracted.
+
+We define the coordinates of the box-counting curve as
+\begin{equation}
+    u_k=\ln(1/\epsilon_k)=k\ln 2, \qquad
+    v_k=\ln N_k.
+\end{equation}
+
+Since the box sizes follow a dyadic sequence, the values of 
+$u_k$ are equally spaced, with $\Delta u=\ln 2$.
+
+We compute the local slopes of the box-counting curve as
+\begin{equation}
+    s_k=\frac{v_{k+1}-v_k}{\Delta u}.
+\end{equation}
+
+We also compute the local curvature of the curve to quantify 
+its deviation from linear behaviour:
+\begin{equation}
+    K(u)=\frac{|v''(u)|}
+    {\left(1+v'(u)^2\right)^{3/2}},
+\end{equation}
+where the derivatives are estimated numerically.
+
+A linear scaling regime should exhibit approximately constant 
+local slopes and low curvature.
+
+First, we exclude the scales affected by coarse resolution 
+and finite sampling by imposing the following conditions:
+\begin{equation}
+    N_k\geq N_\text{min},
+    \qquad
+    \frac{N_k}{n_\text{unique}}\leq f_\text{max},
+\end{equation}
+where $n_\text{unique}$ is the number of distinct points in 
+the Poincaré section.
+
+We then identify all contiguous intervals of box sizes 
+satisfying the following criteria:
+
+\begin{itemize}
+    \item All scales satisfy the conditions on the number 
+    of occupied boxes.
+
+    \item The interval contains at least $n_\text{min}$ 
+    consecutive scales.
+
+    \item The curvature at the interior points of the 
+    interval satisfies
+    \begin{equation}
+        K_k\leq K_\text{max}.
+    \end{equation}
+
+    \item The standard deviation of the local slopes 
+    within the interval satisfies
+    \begin{equation}
+        \sigma_s\leq\sigma_\text{max}.
+    \end{equation}
+\end{itemize}
+
+Among all the intervals satisfying these conditions, we 
+select the longest one, in order to maximize the range of 
+spatial scales over which the scaling behaviour is observed. 
+If several intervals have the same length, we select the 
+one with the lowest mean curvature.
+
+The numerical parameters used in this analysis are
+\begin{align}
+    k_\text{max} &= 25,\\
+    N_\text{min} &= 5,\\
+    f_\text{max} &= 0.2,\\
+    n_\text{min} &= 4,\\
+    K_\text{max} &= 0.05,\\
+    \sigma_\text{max} &= 0.15.
+\end{align}
+
+Finally, the effective box-counting dimension $D_\text{fit}$ 
+is computed as the slope of the linear regression of the 
+selected interval:
+\begin{equation}
+    \ln N = D_\text{fit}\ln(1/\epsilon)+C.
+\end{equation}
+
+We also compute the mean of the local slopes within the 
+selected interval, $D_\text{mean}$, as an alternative estimate of the dimension (although we don't use it).
+
+The numerical parameters used to identify the scaling regime 
+are empirical and may influence the estimated dimension. 
+Consequently, they are kept fixed across all the magnetic 
+configurations to ensure consistency in the comparison.
+
+
+\subsubsection{Relative chaotic fraction}
+
+Once we have computed the effective box-counting dimension 
+of all the traced magnetic field lines of a configuration, 
+we estimate the relative chaotic fraction by computing the 
+fraction of field lines whose dimension satisfies 
+$D>D_\text{crit}$, with $1<D_\text{crit}<2$:
+\begin{equation}
+    f_\text{chaos}=
+    \sum_{i=1}^{n_\text{lines}}
+    \mu_i\mathcal{H}(D_i-D_\text{crit}),
+\end{equation}
+where $\mu_i$ is the weight of the $i$-th magnetic field 
+line and $\mathcal{H}$ is the Heaviside function.
+
+Since the magnetic field lines are initialized at equally 
+spaced radial positions, we assign them equal weights:
+\begin{equation}
+    \mu_i=\frac{1}{n_\text{lines}}.
+\end{equation}
+
+This yields
+\begin{equation}
+    f_\text{chaos}=
+    \frac{1}{n_\text{lines}}
+    \sum_{i=1}^{n_\text{lines}}
+    \mathcal{H}(D_i-D_\text{crit}).
+\end{equation}
+
+Note that this quantity measures the fraction of initial 
+conditions along the selected radial segment that are 
+classified as chaotic. It is therefore used as a proxy for 
+the relative chaotic volume, rather than as a direct 
+measurement of the latter.
+
+The critical dimension $D_\text{crit}$ is an empirical 
+threshold introduced to distinguish regular trajectories 
+from trajectories exhibiting significant area-filling 
+behaviour.
+
+We have also computed the relative chaotic fraction using 
+a smoothed Heaviside function:
+\begin{equation}
+    f_\text{chaos}^\text{smooth}=
+    \sum_{i=1}^{n_\text{lines}}\mu_i G(D_i),
+\end{equation}
+where $G(D)$ is a continuous weighting function taking 
+values between zero and one.
+
+This approach avoids a sharp classification of magnetic 
+field lines whose estimated dimensions are close to 
+$D_\text{crit}$.
+
+Both approaches yield very similar results, suggesting 
+that the observed behaviour is not an artefact of the 
+sharp classification introduced by the Heaviside function.
+
+
+\subsubsection{Relation between chaos and temperature flattening}
+
+To investigate the effect of magnetic field line chaos on 
+the flattening of the temperature profile, we plot the 
+evolution of the temperature gradient at the center of the 
+domain together with the relative chaotic fraction, as a 
+function of the amplitude of the magnetic islands.
+
+This allows us to compare the perturbation amplitudes at 
+which widespread chaos and temperature flattening appear.
+
+The results obtained so far indicate that the transition 
+to widespread chaos occurs at smaller island amplitudes 
+than the transition to temperature flattening. In other 
+words, there exist magnetic configurations exhibiting a 
+large chaotic fraction in the inter-island region while 
+still maintaining a non-zero temperature gradient.
+
+This suggests that the presence of magnetic field line 
+chaos alone is not a sufficient condition for temperature 
+flattening. The connectivity of the chaotic region and 
+the efficiency of radial transport within it may also 
+play an important role.
+
+The next step of this analysis is to identify the 
+perturbation amplitude at which the stable and unstable 
+manifolds associated with the two different magnetic 
+islands start intersecting, giving rise to heteroclinic 
+intersections.
+
+Such intersections may indicate the formation of 
+connections between the chaotic layers surrounding the 
+two resonances, potentially enhancing radial transport 
+between them.
+
+We aim to investigate whether the onset of these 
+intersections provides a better predictor of temperature 
+flattening than the onset of magnetic field line chaos 
+alone.
