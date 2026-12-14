@@ -4,7 +4,7 @@
 #SBATCH --qos=academic
 #SBATCH --output=logs/fractal_dim_%A_%a.out
 #SBATCH --error=logs/fractal_dim_%A_%a.err
-#SBATCH --array=0-39
+#SBATCH --array=0-1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
@@ -16,15 +16,7 @@ cd /home/raventos/SdS/cluster
 source .venv/bin/activate
 
 # Configuration IDs
-CONFIG_IDS=(
-    13 113 114 115 116 117
-    129 130 131 139 140 141
-    118 119 120 121 122 123
-    132 133 134 142 143 144
-    124 125 126 127 128
-    135 136 137 138
-    145 146 147 148 149 150 151
-)
+CONFIG_IDS=(12 18)
 
 CONFIG_ID=${CONFIG_IDS[$SLURM_ARRAY_TASK_ID]}
 
