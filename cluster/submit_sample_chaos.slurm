@@ -4,7 +4,7 @@
 #SBATCH --qos=academic
 #SBATCH --output=logs/chaos_%A_%a.out
 #SBATCH --error=logs/chaos_%A_%a.err
-#SBATCH --array=0-39
+#SBATCH --array=0-41
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
@@ -18,25 +18,17 @@ source .venv/bin/activate
 
 # 2. List of configurations
 CONFIG_IDS=(
-    13
-    113 114 115 116 117
-    129 130 131
-    139 140 141
-    118 119 120 121 122 123
-    132 133 134
-    142 143 144
-    124 125 126 127 128
-    135 136 137 138
-    145 146 147
-    148 149 150 151
+    13 113 114 115 116 117 129 130 131 139 140 141
+    18 118 119 120 121 122 123 132 133 134 142 143 144
+    12 124 125 126 127 128 135 136 137 138 145 146 147 148 149 150 151
 )
 
 # 3. Select configuration corresponding to array task
 CONFIG_ID=${CONFIG_IDS[$SLURM_ARRAY_TASK_ID]}
 
 # 4. Sampling parameters
-N_LINES=50
-N_CROSSINGS=10000
+N_LINES=100
+N_CROSSINGS=50000
 
 # 5. Print job information
 echo "=============================="

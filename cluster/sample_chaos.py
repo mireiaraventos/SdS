@@ -244,7 +244,7 @@ if __name__ == "__main__":
     theta = args.theta
 
     # 2. Create output directory
-    output_path = cluster_dir / "chaos_samples" / f"chaos_sample_{config_id}.npz"
+    output_path = cluster_dir / "chaos_samples" / f"chaos_sample_{config_id}_Nl{n_lines}.npz"
 
     # 3. Print simulation parameters
     print("==============================", flush=True)

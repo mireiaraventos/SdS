@@ -7,6 +7,7 @@ cluster/num_results/
 cluster/manifold_results
 cluster/poincare_plots
 cluster/chaos_samples
+cluster/fractal_dim
 
 # Python virtual environment
 local/.venv/
