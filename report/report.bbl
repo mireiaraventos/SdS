@@ -1,0 +1,42 @@
+\begin{thebibliography}{1}
+
+\bibitem{Thesis_Baillod}
+A.~Baillod.
+\newblock {\em Equilibrium pressure limits in stellarators}.
+\newblock PhD thesis, École Polytechnique Fédérale de Lausanne, 2023.
+
+\bibitem{Tearing_modes}
+R.~Fitzpatrick.
+\newblock {\em Tearing Mode Dynamics in Tokamak Plasmas}, chapter 1.
+  Introduction.
+\newblock 2053-2563. IOP Publishing, 2023.
+
+\bibitem{Strogatz}
+S.~H. Strogatz.
+\newblock {\em Nonlinear Dynamics and Chaos}, chapter 12. Strange Attractors.
+\newblock CRC Press, 2018.
+
+\bibitem{Chirikov}
+B.~V. Chirikov.
+\newblock A universal instability of many-dimensional oscillator systems.
+\newblock {\em Physics Reports}, 52(5):263--379, 1979.
+
+\bibitem{Paul}
+E.~J. Paul, S.~R. Hudson, and P.~Helander.
+\newblock Heat conduction in an irregular magnetic field. part 2. heat
+  transport as a measure of the effective non-integrable volume.
+\newblock {\em Journal of Plasma Physics}, 2022.
+
+\bibitem{Gunter}
+S.~Günter, Q.~Yu, J.~Krüger, and K.~Lackner.
+\newblock Modelling of heat transport in magnetised plasmas using non-aligned
+  coordinates.
+\newblock {\em Journal of Computational Physics}, 209(1):354--370, 2005.
+
+\bibitem{Muir}
+D.~Muir, K.~Duru, M.~Hole, and S.~Hudson.
+\newblock A provably stable numerical method for the anisotropic diffusion
+  equation in confined magnetic fields.
+\newblock {\em Computer Physics Communications}, 310:109536, 2025.
+
+\end{thebibliography}

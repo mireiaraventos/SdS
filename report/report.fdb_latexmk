@@ -1,5 +1,13 @@
 # Fdb version 4
-["pdflatex"] 1795446985.60542 "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/report/report.tex" "report.pdf" "report" 1795446988.7135 0
+["bibtex report"] 1797340890.44557 "report.aux" "report.bbl" "report" 1797340901.00571 0
+  "./bib_report_SdS.bib" 1797340880 3210 0c014cd49736b2f51a8d146da6d70838 ""
+  "C:/Program Files/MiKTeX/bibtex/bst/bibtex/unsrt.bst" 1291864736 18030 1376b4b231b50c66211e47e42eda2875 ""
+  "report.aux" 1797340897 2919 72aebcbe9da57f6cb9b12e331441ba78 "pdflatex"
+  (generated)
+  "report.bbl"
+  "report.blg"
+  (rewritten before read)
+["pdflatex"] 1797340892.8477 "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/report/report.tex" "report.pdf" "report" 1797340901.01115 0
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1233951848 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy8.tfm" 1233951848 1120 200be8b775682cdf80acad4be5ef57e4 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1233951848 1004 54797486969f23fa377b128694d548df ""
@@ -29,6 +37,7 @@
   "C:/Program Files/MiKTeX/fonts/tfm/public/cm/cmsy10.tfm" 1136765053 1124 6c73e740cf17375f03eec0ee63599741 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/cm/cmsy6.tfm" 1136765053 1116 933a60c408fc0a863a92debe84b2d294 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/cm/cmsy8.tfm" 1136765053 1120 8b7d695260f3cff42e636090a8002094 ""
+  "C:/Program Files/MiKTeX/fonts/tfm/public/cm/cmti10.tfm" 1136765053 1480 aa8e34af0eb6a2941b776984cf1dfdc4 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/cm/cmti12.tfm" 1136765053 1484 ed72f8f5cf654cda15ecc8e32bfcbee5 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/cm/cmtt10.tfm" 1136765053 768 1321e9409b4137d6fb428ac9dc956269 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmbsy10.pfb" 1247596666 34793 ae7a3e2775dc0ce90475eeabcb46f9f1 ""
@@ -44,6 +53,7 @@
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb" 1247596667 32726 39f0f9e62e84beb801509898a605dbd5 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb" 1247596667 32569 5e5ddc8df908dea60932f3c484a54c0d ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1247596667 32626 5abc8bb2f28aa647d4c70f8ea38cc0d3 ""
+  "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb" 1247596667 37944 359e864bd06cde3b1cf57bb20757fb06 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmti12.pfb" 1247596667 36118 fad905eba93cff5bce1e185fe980a177 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb" 1247596667 31099 342ef5a582aacbd3346f3cf4579679fa ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1247596673 34694 870c211f62cb72718a00e353f14f254d ""
@@ -85,14 +95,15 @@
   "C:/Program Files/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "C:/Users/mirei/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1746952566 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
   "C:/Users/mirei/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1746952941 24215231 5faf97b50206d16757f0826596cc19ae ""
-  "anisotropic_diffusion.tex" 1795446980 6086 3f0e5463d139f250cb421126939421ea ""
-  "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/report/report.tex" 1795103887 1201 4c13db9b7047512f256bfd6046b60cfc ""
+  "anisotropic_diffusion.tex" 1797340849 5980 81fb93452f8a36b1ee95ce0ff5bab00b ""
+  "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/report/report.tex" 1797335214 1199 7f87054dfc9e0cd8ba525a9f645681b3 ""
   "conclusions.tex" 1795026582 21 962245b29278b6028e8e709db79a2139 ""
   "introduction.tex" 1795178535 261 7d3234f3f873b72e9960e2b21bfa0e08 ""
-  "magnetic_configs.tex" 1795446675 5857 7719003fcec314d33cb8e3cb66b7e76e ""
+  "magnetic_configs.tex" 1797340297 7061 b9dabe21c59554c3a11c92215e71ea8e ""
   "manifolds.tex" 1795104088 537 a1c71ab7553d2d6433229ac3310351e4 ""
-  "report.aux" 1795446987 2581 de46a4b261643eeef6c7bb3065b0a487 "pdflatex"
-  "report.tex" 1795103887 1201 4c13db9b7047512f256bfd6046b60cfc ""
+  "report.aux" 1797340897 2919 72aebcbe9da57f6cb9b12e331441ba78 "pdflatex"
+  "report.bbl" 1797340892 1454 d4a2a2fe0fb54bff60a61fd5ca819dcb "bibtex report"
+  "report.tex" 1797335214 1199 7f87054dfc9e0cd8ba525a9f645681b3 ""
   (generated)
   "report.aux"
   "report.log"
