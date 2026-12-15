@@ -7,7 +7,7 @@
 #SBATCH --array=0-41
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
-#SBATCH --mem=4G
+#SBATCH --mem=6G
 #SBATCH --time=24:00:00
 
 set -euo pipefail

@@ -29,7 +29,7 @@ mkdir -p logs num_results
 # IOTAS=(2.0)
 
 M1=2
-DELTAS=(0.05 0.1 0.2 0.3 0.4)
+DELTAS=(0.05 0.1 0.2 0.3 0.4 0.5)
 IOTAS=(4.0)
 
 # k_para = 10^k_exp
