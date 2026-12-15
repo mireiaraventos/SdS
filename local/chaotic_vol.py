@@ -174,3 +174,44 @@ def compute_chaos_volume(
         "n_chaos": n_chaos,
         "valid_fraction": n_valid / n_lines
     }
+
+
+def compute_mean_fractal_dimension(dimensions):
+    """
+    Compute the average fractal dimension of the field lines
+    in the sampled radial interval.
+
+    Non-finite dimension estimates are excluded from the
+    computation.
+    """
+
+    dimensions = np.asarray(dimensions, dtype=float)
+
+    n_lines = len(dimensions)
+
+    if n_lines == 0:
+        raise ValueError("No field lines provided.")
+
+    # Identify valid dimension estimates
+    valid = np.isfinite(dimensions)
+    D_valid = dimensions[valid]
+
+    n_valid = len(D_valid)
+    n_invalid = n_lines - n_valid
+
+    # Compute average fractal dimension
+    if n_valid > 0:
+        D_mean = np.mean(D_valid)
+        D_std = np.std(D_valid)
+    else:
+        D_mean = np.nan
+        D_std = np.nan
+
+    return {
+        "D_mean": D_mean,
+        "D_std": D_std,
+        "n_lines": n_lines,
+        "n_valid": n_valid,
+        "n_invalid": n_invalid,
+        "valid_fraction": n_valid / n_lines
+    }
