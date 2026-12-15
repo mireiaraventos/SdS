@@ -43,9 +43,9 @@ println("Solving for δ1 = $δ1, δ2 = $δ2")
 xₛ = 1.0  # Island position
 
 m1 = parse(Int, ARGS[6])
-n1 = -1
+n1 = 1
 m2 = 1
-n2 = 1
+n2 = -1
 
 function B(X, x, p, t) # x = [x, y]; t = z; # X = B(x)
     X[1] = δ1*x[1]*(2-x[1])*0.25*m1*sin(m1*x[2]-n1*t) + δ2*x[1]*(2-x[1])*0.25*m2*sin(m2*x[2]-n2*t)
