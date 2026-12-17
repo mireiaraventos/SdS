@@ -6,46 +6,45 @@ The style file: unsrt.bst
 Reallocating 'name_of_file' (item size: 1) to 15 items.
 Database file #1: bib_report_SdS.bib
 Warning--I didn't find a database entry for "..."
-Warning--I didn't find a database entry for ""
-You've used 7 entries,
+You've used 8 entries,
             1791 wiz_defined-function locations,
-            498 strings with 4606 characters,
-and the built_in function-call counts, 1359 in all, are:
-= -- 114
-> -- 55
+            503 strings with 4734 characters,
+and the built_in function-call counts, 1488 in all, are:
+= -- 125
+> -- 59
 < -- 2
-+ -- 22
-- -- 15
-* -- 85
-:= -- 233
-add.period$ -- 22
-call.type$ -- 7
-change.case$ -- 4
++ -- 24
+- -- 16
+* -- 88
+:= -- 257
+add.period$ -- 25
+call.type$ -- 8
+change.case$ -- 5
 chr.to.int$ -- 0
-cite$ -- 7
-duplicate$ -- 66
-empty$ -- 142
-format.name$ -- 15
-if$ -- 301
+cite$ -- 8
+duplicate$ -- 74
+empty$ -- 156
+format.name$ -- 16
+if$ -- 329
 int.to.chr$ -- 0
-int.to.str$ -- 7
-missing$ -- 8
-newline$ -- 38
-num.names$ -- 7
-pop$ -- 20
+int.to.str$ -- 8
+missing$ -- 9
+newline$ -- 43
+num.names$ -- 8
+pop$ -- 23
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 20
+skip$ -- 23
 stack$ -- 0
 substring$ -- 60
-swap$ -- 9
+swap$ -- 10
 text.length$ -- 2
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 10
-width$ -- 8
-write$ -- 79
-(There were 2 warnings)
+while$ -- 11
+width$ -- 9
+write$ -- 89
+(There was 1 warning)

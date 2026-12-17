@@ -22,12 +22,14 @@ which is usually done numerically using standard ODE integration methods.
 
 To study complex magnetic topologies, it is often convenient to analyse the intersection of magnetic field lines with a plane at fixed $z$, known as a Poincaré section. To construct it, the field-line equations are integrated over many toroidal transits and the coordinates $(x_k,y_k)$ are recorded whenever $z=2\pi k$ \cite{Strogatz}. As seen in figure ..., regular magnetic surfaces appear as closed curves in the Poincaré section, whereas magnetic islands and chaotic regions generate characteristic point patterns. In the following sections, Poincaré sections will be used to identify and study the structure of magnetic islands and the onset of magnetic field-line chaos.
 
+\textcolor{blue}{Figure: Poincaré cross section of a magnetic island}
+
 \subsection{Magnetic islands and chaos}
 In magnetic confinement devices, the predominantly toroidal magnetic field is supplemented by a smaller poloidal component in order to achieve plasma confinement. The resulting helicity of the field lines around the toroidal axis is quantified by the rotational transform, which measures the number of poloidal turns completed by a field line in one toroidal turn \cite{Thesis_Baillod}. In the slab geometry adopted here, the rotational transform reads
 \begin{equation} \label{iota}
     \iota = \frac{B_y}{B_z}\,.
 \end{equation}
-In tokamaks, it is conventional to use the inverse of the rotational transform, the safety factor, $q=\iota^{-1}$ \cite{...}.
+In tokamaks, it is conventional to use the inverse of the rotational transform, the safety factor, $q=\iota^{-1}$ \cite{Thesis_Baillod}.
 
 From the rotational transform we can identify rational surfaces, for which $\iota=n/m\in\mathbb{Q}$. In such surfaces, a magnetic field line closes upon itself after completing $n$ poloidal turns and $m$ toroidal turns.
 
@@ -85,10 +87,13 @@ The resulting magnetic field is
 \end{equation}
 As shown in figures ..., each perturbation generates an island chain centered on its corresponding rational surface, given by the poloidal and toroidal mode numbers $m_i$ and $n_i$ with $i=\lbrace1,2\rbrace$, according to (\ref{x_s}).
 
-In some cases, the two island chains may interact with each other, resulting in the loss of the structure of the magnetic surfaces and the appearence of a region of chaotic magnetic field lines. The Chirikov criterion \cite{Chirikov} states that stochasticity develops when neighboring magnetic islands overlap:
+In some cases, the two island chains may interact with each other, resulting in the loss of the structure of the magnetic surfaces and the appearence of a region of chaotic magnetic field lines. \textcolor{red}{Treure?: }The Chirikov criterion \cite{Chirikov} states that stochasticity develops when neighboring magnetic islands overlap:
 
 \begin{equation}\label{Chirikov_crit}
 k=\frac{W_r}{\Delta x_s}>1;\text{ with }W_r=\frac{W_1+W_2}{2}\,,\;\Delta x_s=|x_{s,1}-x_{s,2}|\,,
 \end{equation}
 where $W_i$ denotes the width of the island $i$, $x_{s,i}$ is the position of its center, and $k$ is the Chirikov parameter.
 
+This can be seen in figure ..., where we have plotted three Poincaré sections of a magnetic configuration of the form of (\ref{B_two_pert}) with the magnetic islands increasingly bigger. In all of the plots, we have marked in blue a field line starting at the same position, in order to show the effect of island overlap on the structure of the magnetic field, and the appearence of chaos. In the rightmost figure it can be clearly seen that there is no appearent structure inside the chaotic region.
+
+\textcolor{blue}{Figure: 3 conf. with increasing $\delta$ and one field line traced in blue.}

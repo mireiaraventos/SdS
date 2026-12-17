@@ -16,7 +16,7 @@ is the unit vector parallel to the equilibrium magnetic field. The parallel and 
     &\boldsymbol{\nabla}_\perp T = \boldsymbol{\nabla} T - \boldsymbol{\nabla}_\parallel T\,.
 \end{align}
 Then, the anisotropic diffusion equation (ADE) describing the evolution of the temperature in the plasma is
-\begin{equation}
+\begin{equation}\label{T_diff}
     \frac{\partial T}{\partial t}=-\boldsymbol{\nabla}\cdot\mathbf{q}=\boldsymbol{\nabla}\cdot(\kappa_\parallel\boldsymbol{\nabla}_\parallel T + \kappa_\perp\boldsymbol{\nabla}_\perp T)\,.
 \end{equation}
 
@@ -30,11 +30,14 @@ In this work we use the Julia package \texttt{FaADE.jl}, which implements the nu
 \end{equation}
 where $\mathcal{P}_\parallel$ and $\mathcal{P}_\perp$ denote the two operators. In \texttt{FaADE.jl}, the two operators are discretized separately using different numerical schemes and subsequently combined in a stable manner. Since the ratio $\kappa_\parallel/\kappa_\perp$ controls the relative importance of parallel and perpendicular transport, we fix $\kappa_\perp=1$ throughout this work and vary $\kappa_\parallel$.
 
-Working in slab geometry, Neumann boundary conditions are imposed in the $x$ direction,
-\begin{equation}
-    \left.\frac{\partial T}{\partial x}\right|_{x_\text{boundary}}=1\,;
-\end{equation}
-while periodic boundary conditions are imposed in the $y$ and $z$ directions, in order to mimic the toroidal geometry. The initial temperature profile is chosen as a linear gradient in the radial direction,
+Working in slab geometry, periodic boundary conditions are imposed in the $y$ and $z$ directions, in order to mimic the toroidal geometry. As for the $x$ axis, we have considered both, Dirichlet and Neumann boundary conditions:
+\begin{align}
+    &\text{Dirichlet:}\quad T(x_\text{b}, y, z)=x_\text{b}\,,\\
+    &\text{Neumann:}\quad\left.\frac{\partial T}{\partial x}\right|_{(x_\text{b}, y, z)}=1\,,
+\end{align}
+where $(x_\text{b}, y, z)$ represents any point at the radial\footnote{The $x$ coordinate corresponds to the radial coordinate inside the torus.} boundary.
+
+The initial temperature profile is chosen as a linear gradient in the radial direction,
 \begin{equation}\label{T_IC}
 T(x,y,z,t=0)=x\,.
 \end{equation}
@@ -42,13 +45,25 @@ T(x,y,z,t=0)=x\,.
 
 To analyse the influence of magnetic topology on heat transport, the temperature field is evolved up to a final time $t_f$ and then sampled on a Poincaré section, allowing the solution to be represented in the $(x,y)$ plane. An example of the resulting temperature profile in the presence of a magnetic island is shown in Fig. ... .
 
+\textcolor{blue}{Figure: plot of 2D T profile (for one or 2 magnetic islands?)}
+
 A particularly useful diagnostic is the temperature profile along the line $y=\pi$, corresponding to the center of the magnetic island:
 \[
 T(x)\equiv T(x,y=\pi,t_f).
 \]
 Comparing this profile with the magnetic surface structure makes it possible to identify the influence of magnetic islands and stochastic regions on heat transport, as shown in figure ... .
 
-\subsection{Heat transport across two magnetic islands / Temperature flattening and limitations of the Chirikov criterion}
-As already stated before, due to the high anisotropy of heat diffusion, in unperturbed magnetic configurations the temperature is a function of the magnetic flux surfaces. In the cases with one perturbation, if the width of the island is sufficiently large, we expect the temperature profile to flatten within the island separatrix \cite{}.
+\textcolor{blue}{Figure: T(y=pi) for one magnetic island}
 
-The situation gets interesting when analyzing the cases with two magnetic island chains. As long as the islands are separated enough so that they both maintain their structure, i.e. a small Chirikov parameter $k<1$, the temperature profile remains a function of the flux surfaces except across each of the islands, where it flattens. But as the islands start to overlap and the magnetic surfaces break down into a chaotic region with no apparent structure, we would expect the temperature to be homogeneous throughout it. Thus, we would think that the Chirikov criterion for determining the appearence of chaos in the field lines should also work as a criterion for temperature flattening. But this is not the case: as shown in figure ..., the temperature only really flattens in configurations with strong overlapping $k>1$, but there is a temperature gradient within the stochastic region in configurations close to the overlap threshold $k\sim 1$. So, from these results it is obvious that there are some "hidden" transport barriers, that can't be identified by only looking at the structure of the chaotic region. 
+\subsection{Heat transport across two magnetic islands}
+As already stated before, due to the high anisotropy of heat diffusion, in unperturbed magnetic configurations the temperature is a function of the magnetic flux surfaces. In the cases with one perturbation, if the width of the island is sufficiently large, we expect the temperature profile to flatten within the island separatrix \cite{Fitzpatrick}.
+
+The situation gets interesting when analyzing the cases with two magnetic island chains. As long as the islands are separated enough so that they both maintain their structure, the temperature profile remains a function of the flux surfaces except across each of the islands, where it flattens. But as the islands start to overlap and the magnetic surfaces break down into a chaotic region with no apparent structure, we would expect the temperature to be homogeneous throughout it. 
+
+However, this is not the case for all the magnetic configurations with an obvious chaotic region: some do present a flat temperature profile across the middle of the domain, but some have a significant temperature gradient in regions where the magnetic field is stochastic.
+
+This is illustrated in figure ..., containing the same configurations as figure ..., but with the corresponding temperature profiles. Here we can see that as the perturbation amplitude increases and the islands get bigger, the temperature difference between both islands tends to decrease, but it doesn't disappear immediatly with the appearence of chaos.
+
+\textcolor{blue}{Figure: 3 configs Poincaré + T}
+
+So, in this work we want to study the heat transport across chaotic magnetic regions, with the hope to find some relation between stochasticity and the flattening of the temperature profile.
