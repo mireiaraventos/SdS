@@ -12,6 +12,7 @@ cluster/fractal_dim
 # Python virtual environment
 local/.venv/
 cluster/.venv/
+cluster/.venv_retry/
 
 # Slurm run logs
 cluster/logs/
