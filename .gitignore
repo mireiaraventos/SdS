@@ -12,6 +12,7 @@ cluster/fractal_dim
 # Python virtual environment
 local/.venv/
 cluster/.venv/
+cluster/.venv_retry/
 
 # Slurm run logs
 cluster/logs/
@@ -23,3 +24,6 @@ present_results_subfigs.pptx
 Configurations.xlsx
 island_flattening.pptx
 chaos_measures.pptx
+
+# Independent copy of Pyoculus
+pyoculus_retry/

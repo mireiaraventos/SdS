@@ -15,7 +15,7 @@ from box_counting import box_counting, compute_fractal_dimension
 
 
 def load_chaos_sample(config_id):
-    path = chaos_samples_dir / f"chaos_sample_{config_id}.npz"
+    path = chaos_samples_dir / f"chaos_sample_{config_id}_Nl100.npz"
 
     if not path.exists():
         raise FileNotFoundError(f"Chaos sample not found: {path}")
@@ -112,7 +112,7 @@ if __name__ == "__main__":
     fractal_dim_dir.mkdir(parents=True, exist_ok=True)
 
     output_path = (
-        fractal_dim_dir / f"fractal_dim_{config_id}.npz"
+        fractal_dim_dir / f"fractal_dim_{config_id}_Nl100.npz"
     )
 
     dimension_kwargs = {
