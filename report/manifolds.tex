@@ -1,6 +1,85 @@
-\section{Invariant (?) manifolds and temperature flattening}
-As already mentioned before, to analyze the topology of a complex magnetic field, one can just construct its Poincaré section. A Poincaré section can be studied as a discrete dynamical system, the Poincaré map, which advances a point on the Poincaré section to the subsequent intersection with the surface of that same field line.
-\subsection{Fixed points and invariant manifolds}
+\section{Fixed points and invariant manifolds}
+As discussed in Section \ref{sec:magnetic_configs}, the topology of a magnetic field can be studied by constructing its Poincaré section. The associated Poincaré map $\mathcal{P}$ defines a discrete dynamical system by mapping each point on the section to the next intersection of the same field line with it \cite{Strogatz2}. In the slab geometry considered here, this corresponds to integrating the field-line equations over one toroidal transit:
+\begin{equation}
+    \mathcal{P}(x_k,y_k)=(x_{k+1},y_{k+1})\,,
+\end{equation}
+where $(x_k,y_k)$ denotes the position of the field line at $z=2\pi k$.
+
+\subsection{Fixed points and linear stability}
+
+A fixed point $\mathbf{r}^*=(x^*,y^*)$ of the Poincaré map is a point that remains invariant under the action of the map:
+\begin{equation}
+    \mathcal{P}(\mathbf{r}^*)=\mathbf{r}^*\,.
+\end{equation}
+More generally, a periodic point of period $m$ satisfies
+\begin{equation}\label{periodic_point}
+    \mathcal{P}^m(\mathbf{r}^*)=\mathbf{r}^*\,,
+\end{equation}
+where $m$ is the smallest positive integer for which this condition holds. In terms of magnetic field-line dynamics, periodic points correspond to closed magnetic field lines that return to their initial position after $m$ toroidal transits. They can therefore be regarded as fixed points of the iterated Poincaré map $\mathcal{P}^m$ \cite{Strogatz3}.
+
+Fixed points can be classified according to their stability, depending on the behaviour of trajectories in their vicinity. To determine the linear stability of a fixed point $\mathbf{r}^*$, we consider a small displacement $\boldsymbol{\eta}_k$ from it, such that $\mathbf{r}_k=\mathbf{r}^*+\boldsymbol{\eta}_k$. Computing the Taylor expansion of the Poincaré map around the fixed point yields
+\begin{equation}
+    \mathcal{P}(\mathbf{r}^*+\boldsymbol{\eta}_k)
+    =\mathcal{P}(\mathbf{r}^*)+
+    \mathbf{J}(\mathbf{r}^*)\boldsymbol{\eta}_k+
+    \mathcal{O}(\|\boldsymbol{\eta}_k\|^2)\,,
+\end{equation}
+where $\mathbf{J}(\mathbf{r}^*)$ is the Jacobian matrix of the Poincaré map evaluated at the fixed point. Since 
+\begin{equation}
+    \mathcal{P}(\mathbf{r}^*+\boldsymbol{\eta}_k)=\mathbf{r}_{k+1}=\mathbf{r}^*+\boldsymbol{\eta}_{k+1}
+\end{equation}
+and
+\begin{equation}
+    \mathcal{P}(\mathbf{r}^*)=\mathbf{r}^*\,,
+\end{equation}
+the evolution of the displacement is, to first order, given by
+\begin{equation}\label{linearized_map}
+    \boldsymbol{\eta}_{k+1}=\mathbf{J}(\mathbf{r}^*)\boldsymbol{\eta}_k\,.
+\end{equation}
+The linear stability of the fixed point is therefore determined by the eigenvalues of $\mathbf{J}(\mathbf{r}^*)$, $\lambda_1$ and $\lambda_2$. The same analysis applies to periodic points of period $m$ by considering the iterated map $\mathcal{P}^m$ instead of $\mathcal{P}$ (and its corresponding Jacobian matrix  $\mathbf{J}^m(\mathbf{r}^*)$).
+
+The Poincaré map $\mathcal{P}$ is area-preserving \cite{Smiet}, and so is the iterated map $\mathcal{P}^m$. Consequently, the determinant of the Jacobian matrix satisfies
+\begin{equation}\label{area_preservation}
+    \det\mathbf{J}=1\,,
+\end{equation}
+and its eigenvalues $\lambda_1$ and $\lambda_2$ must therefore satisfy
+\begin{equation}\label{eigenvalues}
+    \lambda_1\lambda_2=1\,.
+\end{equation}
+
+The eigenvalues of the Jacobian matrix are obtained from its characteristic equation,
+\begin{equation}
+    \det(\mathbf{J}-\lambda\mathbb{I}_2)=0\implies\lambda^2-\operatorname{Tr}(\mathbf{J})\lambda+\det\mathbf{J}=0\,.
+\end{equation}
+Taking into account the condtion (\ref{area_preservation}), the eigenvalues are given by
+\begin{equation}
+    \lambda_{1,2}=\frac{\operatorname{Tr}(\mathbf{J})\pm\sqrt{\operatorname{Tr}(\mathbf{J})^2-4}}{2}\,.
+\end{equation}
+Depending on the value of $\operatorname{Tr}(\mathbf{J})$, we can distinguish three types of fixed points:
+\begin{itemize}
+    \item \textbf{Elliptic fixed points} ($|\operatorname{Tr}(\mathbf{J})|<2$): the eigenvalues form a complex conjugate pair with unit modulus, $|\lambda_1|=|\lambda_2|=1$. Small displacements from the fixed point exhibit oscillatory behaviour under the linearized dynamics. These fixed points are therefore linearly stable and typically correspond to the centers of magnetic islands, known as O-points.
+    
+    \item \textbf{Hyperbolic fixed points} ($|\operatorname{Tr}(\mathbf{J})|>2$): the eigenvalues are real and reciprocal, with $|\lambda_s|<1<|\lambda_u|$. Displacements along the eigenvector associated with $\lambda_s$ decay under successive iterations of the map, whereas those along the eigenvector associated with $\lambda_u$ grow. Hyperbolic fixed points typically correspond to the X-points of magnetic islands.
+    
+    \item \textbf{Parabolic fixed points} ($|\operatorname{Tr}(\mathbf{J})|=2$): the eigenvalues are repeated and equal to either $+1$ or $-1$. In this degenerate case, the eigenvalues alone are insufficient to determine the stability of the fixed point.
+\end{itemize}
+
+Figure \ref{fig:fixed_points} illustrates the location of elliptic and hyperbolic fixed points in the Poincaré section of a magnetic field containing magnetic islands, with O-points and X-points marked by circles and crosses, respectively.
+
+In this work, we are particularly interested in hyperbolic fixed points, whose stable and unstable eigendirections allow us to identify two sets of trajectories that asymptotically approach or depart from the fixed point. These sets define the stable and unstable invariant manifolds, respectively, which are introduced in the following subsection.
+
+\subsection{Stable and unstable invariant manifolds}
+\subsection{Stable and unstable invariant manifolds}
+
+The stable manifold of a hyperbolic fixed point $\mathbf{r}^*$ is defined as the set of points whose trajectories asymptotically approach the fixed point under forward iterations of the Poincaré map. Conversely, the unstable manifold consists of the points whose trajectories asymptotically approach the fixed point under backward iterations of the map. For a periodic point of period $m$, the stable and unstable manifolds, denoted by $W^s$ and $W^u$, respectively, are thus defined as
+\begin{align}
+    W^s(\mathbf{r}^*)&=\left\{\mathbf{r}:\lim_{k\to+\infty}\mathcal{P}^{mk}(\mathbf{r})=\mathbf{r}^*\right\}\,,\\
+    W^u(\mathbf{r}^*)&=\left\{\mathbf{r}:\lim_{k\to-\infty}\mathcal{P}^{mk}(\mathbf{r})=\mathbf{r}^*\right\}\,.
+\end{align}
+
+At the hyperbolic fixed point, the stable and unstable manifolds are tangent to the eigenvectors $\mathbf{v}_s$ and $\mathbf{v}_u$ associated with the eigenvalues $\lambda_s$ and $\lambda_u$, respectively. Hence, in the vicinity of the fixed point, the manifolds can be approximated by their corresponding eigendirections. However, they extend well beyond the region where the linear approximation is valid, and their global geometry is governed by the nonlinear dynamics of the Poincaré map.
+
+
 \subsection{Numerical methodology: Pyoculus for computing the fixed points and manifolds}
 \subsubsection{Computation and classification of fixed points}
 \subsubsection{Computation of stable and unstable manifolds}

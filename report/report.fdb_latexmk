@@ -1,13 +1,14 @@
 # Fdb version 4
-["bibtex report"] 1797518049.26526 "report.aux" "report.bbl" "report" 1797523985.90494 0
-  "./bib_report_SdS.bib" 1797340880 3210 0c014cd49736b2f51a8d146da6d70838 ""
+["bibtex report"] 1798287701.87254 "report.aux" "report.bbl" "report" 1798287829.42694 0
+  "./bib_report_SdS.bib" 1798285720 4928 cf0991092d7d84b1915179eb1f956404 ""
   "C:/Program Files/MiKTeX/bibtex/bst/bibtex/unsrt.bst" 1291864736 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "report.aux" 1797523982 2810 5e9d10e01c6ac8c398acc72a454157be "pdflatex"
+  "report.aux" 1798287779 3419 2355b9da97f732ea4149c7cd32d9ebde "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1797523978.98802 "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/report/report.tex" "report.pdf" "report" 1797523985.91082 2
+["pdflatex"] 1798287705.5272 "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/report/report.tex" "report.pdf" "report" 1798287833.759 0
+  "C:/Program Files/MiKTeX/fonts/tfm/jknappen/ec/tcrm1095.tfm" 993062508 1460 8005ce585ff351dff78998923504da5e ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy6.tfm" 1233951848 1124 14ccf5552bc7f77ca02a8a402bea8bfb ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmbsy8.tfm" 1233951848 1120 200be8b775682cdf80acad4be5ef57e4 ""
   "C:/Program Files/MiKTeX/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1233951848 1004 54797486969f23fa377b128694d548df ""
@@ -56,6 +57,7 @@
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1247596667 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb" 1247596666 35469 dcf3a5f2fc1862f5952e3ee5eb1d98c4 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1247596667 36094 798f80770b3b148ceedd006d487db67c ""
+  "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb" 1247596666 36912 b448ef9ad9d7228ec3c6e71005136d55 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1247596667 35752 024fb6c41858982481f6968b5fc26508 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb" 1247596667 32722 d7379af29a190c3f453aba36302ff5a9 ""
   "C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb" 1247596667 32734 69e00a6b65cedb993666e42eedb3d48f ""
@@ -104,16 +106,17 @@
   "C:/Program Files/MiKTeX/tex/latex/tools/calc.sty" 1700599895 10214 547fd4d29642cb7c80bf54b49d447f01 ""
   "C:/Program Files/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "C:/Users/mirei/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1746952566 80909 eab91d9745dd2edfd62a31d53cd5fe15 ""
+  "C:/Users/mirei/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1095.pk" 1782141261 12668 5fb7c683cef737f39c184f874ba3422b ""
   "C:/Users/mirei/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1746952941 24215231 5faf97b50206d16757f0826596cc19ae ""
   "anisotropic_diffusion.tex" 1797519574 6591 9bbd8380edaa3543cc5c0b1d703499fb ""
   "c:/Users/mirei/OneDrive - epfl.ch/MA3/SdS/report/report.tex" 1797503073 1214 d9b70963f1501c7048d9fda5c6e58f42 ""
   "chaos.tex" 1797503150 60 84efae7512d3ed4d0f84aff7a63481f1 ""
   "conclusions.tex" 1795026582 21 962245b29278b6028e8e709db79a2139 ""
   "introduction.tex" 1795178535 261 7d3234f3f873b72e9960e2b21bfa0e08 ""
-  "magnetic_configs.tex" 1797518134 7772 aa0f8cdc35831889b1c48efe1a1c800b ""
-  "manifolds.tex" 1797523978 715 ae1fc6e2907f3b1bee1ead4af8e025e2 ""
-  "report.aux" 1797523982 2810 5e9d10e01c6ac8c398acc72a454157be "pdflatex"
-  "report.bbl" 1797518050 1639 4cd648cf4d03437033183dac458b654f "bibtex report"
+  "magnetic_configs.tex" 1798281211 7970 fe6fc5c8ed00d11e4f655d5ae74cfe44 ""
+  "manifolds.tex" 1798287811 7261 0a00c44eb0f71179c7d5d204ef38d904 ""
+  "report.aux" 1798287779 3419 2355b9da97f732ea4149c7cd32d9ebde "pdflatex"
+  "report.bbl" 1798287705 2201 e14501783ad377d15cd8b2c4fda7e604 "bibtex report"
   "report.tex" 1797503073 1214 d9b70963f1501c7048d9fda5c6e58f42 ""
   (generated)
   "report.aux"

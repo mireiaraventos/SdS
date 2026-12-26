@@ -1,4 +1,4 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
 
 \bibitem{Thesis_Baillod}
 A.~Baillod.
@@ -11,7 +11,7 @@ R.~Fitzpatrick.
   Introduction.
 \newblock 2053-2563. IOP Publishing, 2023.
 
-\bibitem{Strogatz}
+\bibitem{Strogatz1}
 S.~H. Strogatz.
 \newblock {\em Nonlinear Dynamics and Chaos}, chapter 12. Strange Attractors.
 \newblock CRC Press, 2018.
@@ -44,5 +44,22 @@ R.~Fitzpatrick.
 \newblock Helical temperature perturbations associated with tearing modes in
   tokamak plasmas.
 \newblock {\em Physics of Plasmas 2}, 1995.
+
+\bibitem{Strogatz2}
+S.~H. Strogatz.
+\newblock {\em Nonlinear Dynamics and Chaos}, chapter 10. One-dimensional Maps.
+\newblock CRC Press, 2018.
+
+\bibitem{Strogatz3}
+S.~H. Strogatz.
+\newblock {\em Nonlinear Dynamics and Chaos}, chapter 2. Flows on the Line.
+\newblock CRC Press, 2018.
+
+\bibitem{Smiet}
+C.~B. Smiet, L.~Rais, J.~Loizu, and R.~Davies.
+\newblock Turnstile flux as a measure for chaotic transport in magnetic
+  confinement fusion devices.
+\newblock {\em Chaos: An Interdisciplinary Journal of Nonlinear Science},
+  35:073129, 2025.
 
 \end{thebibliography}

@@ -1,4 +1,4 @@
-\section{Magnetic topology and field-line dynamics}
+\section{Magnetic topology and field-line dynamics}\label{sec:magnetic_configs}
 \subsection{Slab model}
 For the study of magnetic field line topology and anisotropic transport, it is convenient to work in a simplified planar representation of the toroidal geometry. Starting from the toroidal coordinates $(r, \theta, \phi)$, $\theta$ and $\phi$ denoting the poloidal and toroidal angles, the torus is first mapped onto a cylinder by replacing the toroidal angle with a periodic coordinate $z\in[0,2\pi)$. The cylinder is then unfolded into a planar domain described by the coordinates $x$ and $y$, which play the role of the radial coordinate and polidal angle, respectively, with $y\in[0,2\pi)$.
 
@@ -8,19 +8,19 @@ In the slab geometry considered here, any divergence-free magnetic field $\mathb
 \end{equation}
 where the magnetic field has been normalized such that $B_z=1$ \cite{Thesis_Baillod}.
 
-A magnetic surface is defined as a surface to which the magnetic field lines remain tangent. Introducing a scalar field $\chi$, if the flux function can be parametrized as $\psi=\psi(\chi)$, then
+A magnetic surface is defined as a surface to which the magnetic field lines remain tangent. For axisymmetric magnetic configurations, which in slab geometry correspond to configurations independent of $z$, we can introduce a scalar field $\chi(x,y)$ such that the flux function can be parametrized as $\psi=\psi(\chi)$. Then,
 \begin{equation}\label{mag_surf}
-\mathbf{B}\cdot\boldsymbol{\nabla}\chi=0\,,
+    \mathbf{B}\cdot\boldsymbol{\nabla}\chi=0\,,
 \end{equation}
 which implies that magnetic field lines cannot cross surfaces $\chi=\mathrm{const}$. These surfaces are therefore magnetic surfaces, and $\chi$ serves as a magnetic surface label \cite{Tearing_modes}.
 
 In general, even when the magnetic field $\mathbf{B}$ is known, it is not possible to obtain an analytical expression for the magnetic surface label $\chi(\mathbf{r})$. The magnetic topology of such a field can be nevertheless studied by tracing the field lines through the domain. This requires integrating the field-line equations
 \begin{equation}
-    \left.\frac{dx}{dz}\right|_{\text{along }\mathbf{B}}=\frac{B_x}{B_z}\quad\text{and}\quad \left.\frac{dx}{dz}\right|_{\text{along }\mathbf{B}}=\frac{B_y}{B_z}\,,
+    \left.\frac{dx}{dz}\right|_{\text{along }\mathbf{B}}=\frac{B_x}{B_z}\quad\text{and}\quad \left.\frac{dy}{dz}\right|_{\text{along }\mathbf{B}}=\frac{B_y}{B_z}\,,
 \end{equation} 
 which is usually done numerically using standard ODE integration methods.
 
-To study complex magnetic topologies, it is often convenient to analyse the intersection of magnetic field lines with a plane at fixed $z$, known as a Poincaré section. To construct it, the field-line equations are integrated over many toroidal transits and the coordinates $(x_k,y_k)$ are recorded whenever $z=2\pi k$ \cite{Strogatz}. As seen in figure ..., regular magnetic surfaces appear as closed curves in the Poincaré section, whereas magnetic islands and chaotic regions generate characteristic point patterns. In the following sections, Poincaré sections will be used to identify and study the structure of magnetic islands and the onset of magnetic field-line chaos.
+To study complex magnetic topologies, it is often convenient to analyse the intersection of magnetic field lines with a plane at fixed $z$, known as a Poincaré section. To construct it, the field-line equations are integrated over many toroidal transits and the coordinates $(x_k,y_k)$ are recorded whenever $z=2\pi k$ \cite{Strogatz1}. As seen in figure ..., regular magnetic surfaces appear as closed curves in the Poincaré section, whereas magnetic islands and chaotic regions generate characteristic point patterns. In the following sections, Poincaré sections will be used to identify and study the structure of magnetic islands and the onset of magnetic field-line chaos.
 
 \textcolor{blue}{Figure: Poincaré cross section of a magnetic island}
 
@@ -62,7 +62,7 @@ The corresponding magnetic field is
 	B_z = 1
 \end{cases} 
 \end{equation}
-The resulting magnetic island is shown in figure ..., with the last closed contour, called separatrix, marked in red. \textcolor{red}{Treure (?): }The width of the island \cite{...}, computed as the maximum separation of the two branches of the separatrix in the x direction, can be estimated as 
+The resulting magnetic island is shown in figure ..., with the last closed contour, called separatrix, marked in red. \textcolor{red}{Treure (?): }The width of the island \cite{...}, computed as the maximum separation of the two branches of the separatrix in the x direction, can be estimated in the small-island approximation as 
 \begin{equation}\label{W}
 	W=4\sqrt{\frac{\epsilon(x_s)}{\iota'}}=2\sqrt{\frac{\delta}{\iota'}}\,.
 \end{equation}
