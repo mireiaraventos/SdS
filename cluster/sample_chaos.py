@@ -38,7 +38,13 @@ def manifold_x_at_theta(manifold, theta=np.pi):
     return x_interp
 
 
-def sample_chaotic_region(config_id, n_lines=50, n_crossings=10000, theta=np.pi):
+def sample_chaotic_region(
+    config_id,
+    n_lines=50,
+    n_crossings=10000,
+    theta=np.pi,
+    batch_size=10
+):
     """
     Compute Poincaré trajectories of field lines initialized
     between the inner manifolds of two magnetic islands.
@@ -53,6 +59,8 @@ def sample_chaotic_region(config_id, n_lines=50, n_crossings=10000, theta=np.pi)
         Number of Poincaré crossings requested per field line.
     theta : float
         Poloidal coordinate of the initial conditions.
+    batch_size : int
+        Number of field lines computed in each batch.
 
     Returns
     -------
@@ -61,21 +69,35 @@ def sample_chaotic_region(config_id, n_lines=50, n_crossings=10000, theta=np.pi)
         radial sampling limits.
     """
 
+    import gc
+    import psutil
+    import os
+    import time
+
+    if n_lines < 1 or n_crossings < 1 or batch_size < 1:
+        raise ValueError(
+            "n_lines, n_crossings and batch_size must be positive."
+        )
+
     # 1. Load configuration parameters
-    params_path = (cluster_dir / "configurations/parameters" / f"parameters_{config_id}.json")
+    params_path = (
+        cluster_dir / "configurations/parameters"
+        / f"parameters_{config_id}.json"
+    )
 
     with open(params_path, "r", encoding="utf-8") as f:
         params = json.load(f)
 
-    # 2. Reconstruct magnetic field and Poincaré map
+    # 2. Reconstruct magnetic field
     field_params = params.get("field", params)
 
     field = SlabBfieldTwoPert(**field_params)
 
-    map = ToroidalBfieldSection(field, domain=[(0, 2), (0, 2*np.pi)])
-
     # 3. Load inner manifolds
-    manifolds_path = (cluster_dir / "manifold_results/loaded" / f"manifolds_{config_id}.npz")
+    manifolds_path = (
+        cluster_dir / "manifold_results/loaded"
+        / f"manifolds_{config_id}.npz"
+    )
 
     with np.load(manifolds_path) as data:
         if config_id == 13:
@@ -96,20 +118,108 @@ def sample_chaotic_region(config_id, n_lines=50, n_crossings=10000, theta=np.pi)
         )
 
     # 5. Generate initial conditions, excluding endpoints
-    x_initial = np.linspace(x_left, x_right, n_lines + 2 )[1:-1]
+    x_initial = np.linspace(
+        x_left, x_right, n_lines + 2
+    )[1:-1]
 
-    initial_conditions = np.column_stack((x_initial, np.full(n_lines, theta)))
+    initial_conditions = np.column_stack(
+        (x_initial, np.full(n_lines, theta))
+    )
 
-    # 6. Initialize Poincaré trajectories
-    pplot = PoincarePlot.with_linspace(map, initial_conditions[0], initial_conditions[-1], 
-                                       npts=n_lines)
+    # 6. Initialize memory monitoring
+    process = psutil.Process(os.getpid())
+    field_lines = None
+    start_time = time.time()
 
-    # 7. Compute Poincaré crossings
-    pplot.compute(npts=n_crossings)
+    n_batches = (n_lines + batch_size - 1) // batch_size
 
-    # 8. Extract trajectoriesx
-    field_lines = np.asarray(pplot._hits).copy()
+    print(f"Batch size: {batch_size}", flush=True)
+    print(f"Number of batches: {n_batches}", flush=True)
+    print(
+        f"Initial RAM: {process.memory_info().rss / 1024**3:.2f} GiB",
+        flush=True
+    )
 
+    # 7. Compute Poincaré trajectories in batches
+    for batch_id, start in enumerate(
+        range(0, n_lines, batch_size), start=1
+    ):
+
+        stop = min(start + batch_size, n_lines)
+        batch_initial = initial_conditions[start:stop]
+        n_batch = len(batch_initial)
+
+        print(
+            f"Starting batch {batch_id}/{n_batches} "
+            f"(lines {start + 1}-{stop})",
+            flush=True
+        )
+
+        # Reconstruct the map for each batch
+        batch_map = ToroidalBfieldSection(
+            field,
+            domain=[(0, 2), (0, 2*np.pi)]
+        )
+
+        # Initialize Poincaré trajectories
+        pplot = PoincarePlot.with_linspace(
+            batch_map,
+            batch_initial[0],
+            batch_initial[-1],
+            npts=n_batch
+        )
+
+        # Compute crossings
+        pplot.compute(npts=n_crossings)
+
+        # Extract trajectories
+        hits = np.asarray(pplot._hits)
+
+        # Check the number of returned trajectories
+        if hits.ndim != 3 or hits.shape[0] != n_batch:
+            raise ValueError(
+                f"Unexpected hits shape in batch {batch_id}: "
+                f"{hits.shape}"
+            )
+
+        # Allocate the final array after the first batch
+        if field_lines is None:
+            field_lines = np.empty(
+                (n_lines, *hits.shape[1:]),
+                dtype=hits.dtype
+            )
+
+        # Check trajectory shape consistency
+        if hits.shape[1:] != field_lines.shape[1:]:
+            raise ValueError(
+                f"Inconsistent trajectory shape in batch {batch_id}: "
+                f"{hits.shape}"
+            )
+
+        # Store the trajectories
+        field_lines[start:stop] = hits
+
+        # Measure memory before releasing batch objects
+        memory_before = process.memory_info().rss / 1024**3
+
+        # Release the batch objects
+        del hits, pplot, batch_map
+        gc.collect()
+
+        # Measure memory after releasing batch objects
+        memory_after = process.memory_info().rss / 1024**3
+
+        elapsed = (time.time() - start_time) / 60
+
+        print(
+            f"Processed {stop}/{n_lines} field lines | "
+            f"RAM before cleanup: {memory_before:.2f} GiB | "
+            f"RAM after cleanup: {memory_after:.2f} GiB | "
+            f"Elapsed: {elapsed:.2f} min",
+            flush=True
+        )
+
+    # 8. Return all trajectories
     return {
         "field_lines": field_lines,
         "initial_conditions": initial_conditions,
@@ -218,7 +328,6 @@ def check_sampling_interval(config_id, theta=np.pi):
 
 
 
-
 # Code to sample the chaotic region for a given configuration
 
 if __name__ == "__main__":
@@ -235,6 +344,7 @@ if __name__ == "__main__":
     parser.add_argument("--n_lines", type=int, default=50)
     parser.add_argument("--n_crossings", type=int, default=10000)
     parser.add_argument("--theta", type=float, default=np.pi)
+    parser.add_argument("--batch_size", type=int, default=10)
 
     args = parser.parse_args()
 
@@ -242,9 +352,15 @@ if __name__ == "__main__":
     n_lines = args.n_lines
     n_crossings = args.n_crossings
     theta = args.theta
+    batch_size = args.batch_size
 
-    # 2. Create output directory
-    output_path = cluster_dir / "chaos_samples" / f"chaos_sample_{config_id}_Nl{n_lines}.npz"
+    # 2. Create output directory and define output path
+    output_path = (
+        cluster_dir / "chaos_samples"
+        / f"chaos_sample_{config_id}_Nl{n_lines}.npz"
+    )
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     # 3. Print simulation parameters
     print("==============================", flush=True)
@@ -252,6 +368,7 @@ if __name__ == "__main__":
     print(f"Number of field lines: {n_lines}", flush=True)
     print(f"Number of crossings: {n_crossings}", flush=True)
     print(f"theta = {theta}", flush=True)
+    print(f"Batch size: {batch_size}", flush=True)
     print("==============================", flush=True)
 
     start_time = time.time()
@@ -261,17 +378,21 @@ if __name__ == "__main__":
         config_id=config_id,
         n_lines=n_lines,
         n_crossings=n_crossings,
-        theta=theta
+        theta=theta,
+        batch_size=batch_size
     )
 
     # 5. Save results and simulation parameters
+    print("Saving results...", flush=True)
+
     np.savez_compressed(
         output_path,
         **results,
         config_id=config_id,
         n_lines=n_lines,
         n_crossings=n_crossings,
-        theta=theta
+        theta=theta,
+        batch_size=batch_size
     )
 
     # 6. Print summary
@@ -282,4 +403,5 @@ if __name__ == "__main__":
     print(f"Field lines shape: {results['field_lines'].shape}", flush=True)
     print(f"Results saved to: {output_path}", flush=True)
     print(f"Elapsed time: {elapsed_time / 60:.2f} minutes", flush=True)
+    print(f"Elapsed time: {elapsed_time / 3600:.2f} hours", flush=True)
     print("==============================", flush=True)

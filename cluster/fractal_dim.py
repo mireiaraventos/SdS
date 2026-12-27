@@ -14,8 +14,8 @@ from pathlib import Path
 from box_counting import box_counting, compute_fractal_dimension
 
 
-def load_chaos_sample(config_id):
-    path = chaos_samples_dir / f"chaos_sample_{config_id}_Nl100.npz"
+def load_chaos_sample(config_id, n_lines):
+    path = chaos_samples_dir / f"chaos_sample_{config_id}_Nl{n_lines}.npz"
 
     if not path.exists():
         raise FileNotFoundError(f"Chaos sample not found: {path}")
@@ -27,6 +27,7 @@ def load_chaos_sample(config_id):
 
 def compute_configuration_dimensions(
     config_id,
+    n_lines,
     norm="global",
     k_min=0,
     k_max=25,
@@ -37,7 +38,7 @@ def compute_configuration_dimensions(
     sampled field line in a configuration.
     """
 
-    results = load_chaos_sample(config_id)
+    results = load_chaos_sample(config_id, n_lines)
 
     field_lines = results["field_lines"]
     n_lines = len(field_lines)

@@ -34,6 +34,7 @@ CONFIG_ID=${CONFIG_IDS[$SLURM_ARRAY_TASK_ID]}
 # 4. Sampling parameters
 N_LINES=500
 N_CROSSINGS=60000
+BATCH_SIZE=10
 
 # 5. Print job information
 echo "=============================="
@@ -49,7 +50,8 @@ echo "=============================="
 # 6. Sample chaotic region
 python -u sample_chaos.py "$CONFIG_ID" \
     --n_lines "$N_LINES" \
-    --n_crossings "$N_CROSSINGS"
+    --n_crossings "$N_CROSSINGS" \
+    --batch_size "$BATCH_SIZE"
 
 echo "=============================="
 echo "Job completed successfully"
